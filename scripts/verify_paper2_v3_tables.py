@@ -94,6 +94,16 @@ def run_verification(verbose: bool = True) -> dict[str, object]:
         esc_tp = int(dp["escalation_only"]["tp_count"])
         assert esc_tp >= base_tp, f"Escalation-only lost TPs: {esc_tp} < {base_tp}"
 
+        # Zero-cost (0.0x) sweep boundary must not collapse to zero-query Stage-1 baseline
+        row0 = b2[mode_key]["acquisition_cost_sweep"][0]
+        assert float(row0["cost_multiplier"]) == 0.0
+        assert float(row0["rerouted_cz_q_rate"]) > 0.50, f"0.0x sweep collapsed to abstention: {row0}"
+        qall_1x = float(b2[mode_key]["stage_b_routing_comparators"]["query_all_100pct"]["nb_per_1k"])
+        expected_zero_nb = qall_1x + 1000.0 * (0.030 / 15.0)
+        assert abs(float(row0["rerouted_cz_nb"]) - expected_zero_nb) <= 0.005, (
+            f"0.0x sweep NB mismatch in {mode_key}: {row0['rerouted_cz_nb']} vs {expected_zero_nb}"
+        )
+
     # 4. F9, F10, F11 checks
     lead_6h = b3["f9_w6h_pre_onset_lead_stratification"]
     tot_emory_events = sum(int(v["n_events"]) for v in lead_6h.values())

@@ -2194,10 +2194,10 @@
           "cz_panel_cost_cfp": 0.0,
           "glob_panel_cost_cfp": 0.0,
           "fixed_policy_delta_nb": -0.0309,
-          "rerouted_cz_nb": 3.4349,
-          "rerouted_glob_nb": 3.4349,
-          "rerouted_delta_nb": 0.0,
-          "rerouted_cz_q_rate": 0.0
+          "rerouted_cz_nb": 6.7358,
+          "rerouted_glob_nb": 6.8286,
+          "rerouted_delta_nb": -0.0928,
+          "rerouted_cz_q_rate": 0.9219
         },
         {
           "cost_multiplier": 0.5,
@@ -3234,10 +3234,10 @@
           "cz_panel_cost_cfp": 0.0,
           "glob_panel_cost_cfp": 0.0,
           "fixed_policy_delta_nb": 1.1862,
-          "rerouted_cz_nb": 3.4349,
-          "rerouted_glob_nb": 3.4349,
-          "rerouted_delta_nb": 0.0,
-          "rerouted_cz_q_rate": 0.0
+          "rerouted_cz_nb": 7.1896,
+          "rerouted_glob_nb": 6.1994,
+          "rerouted_delta_nb": 0.9902,
+          "rerouted_cz_q_rate": 0.9347
         },
         {
           "cost_multiplier": 0.5,

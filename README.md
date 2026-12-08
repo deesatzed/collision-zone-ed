@@ -1,15 +1,15 @@
-# `collision-zone-ed` (`v2.3.1` — Unified Beta–KL Threshold Geometry, Panel-Cost Ledger & Multicenter Clinical Suite)
+# `collision-zone-ed` (`v2.3.2` — Unified Beta–KL Threshold Geometry, Panel-Cost Ledger & Multicenter Clinical Suite)
 
-[![Tests](https://img.shields.io/badge/pytest-50%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-51%20passing-brightgreen)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/release-v2.3.1-informational)](https://github.com/deesatzed/collision-zone-ed/releases/tag/v2.3.1)
+[![Version](https://img.shields.io/badge/release-v2.3.2-informational)](https://github.com/deesatzed/collision-zone-ed/releases/tag/v2.3.2)
 
 **Collision-Zone Feature Acquisition: Threshold-Aware Discovery and Residual Learning for Clinical Prediction**
 
 **Author:** Wayne A. Satz, MD (Department of Emergency Medicine, Lewis Katz School of Medicine at Temple University; `satzwa@temple.edu`)
 
 - **Project Landing Page:** [https://deesatzed.github.io/collision-zone-ed/](https://deesatzed.github.io/collision-zone-ed/)
-- **Manuscript PDF (`v2.3.1`, `SEALED_FOR_SUBMISSION`, Seal ID `c179a57d117f3d8b6c68e8ee`):** [`manuscript/main.pdf`](manuscript/main.pdf)
+- **Manuscript PDF (`v2.3.2`, `SEALED_FOR_SUBMISSION`, Seal ID `3868b08d24f5c4e570cb52d5`):** [`manuscript/main.pdf`](manuscript/main.pdf)
 - **Provenance, Seeds & Checkpoints:** [`SEED_MANIFEST.md`](SEED_MANIFEST.md) | [`CITATION.cff`](CITATION.cff) | [`results/v2_3_blocks/`](results/v2_3_blocks/) | [`requirements-lock.txt`](requirements-lock.txt)
 - **Preprint Archival Target:** **Preprints.org**
 
@@ -53,7 +53,7 @@ Building on threshold-tailored Beta proper scoring rules ([Buja, Stuetzle & Shen
 
 ---
 
-## Installation, Automated Tests (`50/50` Passing), and `< 1s` Table Verification
+## Installation, Automated Tests (`51/51` Passing), and `< 1s` Table Verification
 
 Exact package versions are pinned in [`requirements-lock.txt`](requirements-lock.txt) (`Python 3.12.16`, `LightGBM 4.7.0`, `scikit-learn 1.9.1`, `SciPy 1.18.1`), with complete RNG seeds documented in [`SEED_MANIFEST.md`](SEED_MANIFEST.md) and modular JSON checkpoints in [`results/v2_3_blocks/`](results/v2_3_blocks/).
 

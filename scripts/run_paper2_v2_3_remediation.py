@@ -872,7 +872,7 @@ def compute_bagged_voi_from_split_posteriors(
 ) -> dict[str, object]:
     """Compute binary bagged VOI policy using exact panel_cost (in C_FP units)."""
     prev = float(np.mean(y_te))
-    if panel_cost <= 0.0:
+    if np.allclose(p2_ens_te, p1_ens_te, atol=1e-12):
         q = np.zeros(y_te.size, dtype=bool)
         c_vec = np.zeros(y_te.size, dtype=float)
         nb = net_benefit_with_cost_ledger_per_1k(y_te, p1_ens_te, c_vec, contract)

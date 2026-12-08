@@ -236,7 +236,13 @@ def plot_fig3_sepsis_ledger_and_factorial(v3: dict) -> None:
     ax2.plot(mults, [float(d["rerouted_cz_nb"]) for d in sw_last], "^:", color=C_TEAL, lw=1.8, label="CZ-Fluid Rerouted (Single-Draw _last)")
     ax2.axhline(3.435, color=C_GRAY, ls="-.", lw=1.1, label="Zero-Query Stage-1 (+3.43)")
     ax2.axvline(1.0, color="#2c3e50", ls=":", lw=1.0)
-    ax2.text(1.06, 6.2, "Default CPT\nCost (1.0x)", fontsize=8.0, color="#2c3e50")
+    ymax = max(
+        max(float(d["rerouted_cz_nb"]) for d in sw_win),
+        max(float(d["rerouted_glob_nb"]) for d in sw_win),
+        max(float(d["rerouted_cz_nb"]) for d in sw_last),
+    )
+    ax2.set_ylim(3.05, ymax + 0.55)
+    ax2.text(1.08, ymax + 0.05, "Default CPT\nCost (1.0x)", fontsize=8.0, color="#2c3e50", va="top")
     ax2.set_xlabel("Laboratory Panel Cost Multiplier ($1.0\\times = 0.030\\, C_{\\mathrm{FP}}$)")
     ax2.set_ylabel("Rerouted Bagged VOI Net Benefit / 1,000")
     ax2.set_title("(B) Acquisition-Cost Sensitivity Sweep on Emory B1b")

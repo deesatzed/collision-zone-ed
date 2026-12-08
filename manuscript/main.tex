@@ -35,10 +35,10 @@
   Wayne A. Satz, MD$^*$\\
   \small Department of Emergency Medicine, Lewis Katz School of Medicine at Temple University,\\
   \small Philadelphia, PA 19140, USA\\
-  \small $^*$Correspondence: \texttt{satzwa@temple.edu} \quad|\quad Preprint Version: \texttt{v2.3.1} (\texttt{Preprints.org})
+  \small $^*$Correspondence: \texttt{satzwa@temple.edu} \quad|\quad Preprint Version: \texttt{v2.3.2} (\texttt{Preprints.org})
 }
 
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 
@@ -145,7 +145,7 @@ We evaluate synthetic experiments and five retrospective hospital cohorts ($600{
   \item \textbf{Mean Single-Split Policy Utility (\texttt{Per-Split}):} Mean retrospective utility across $r=1,\dots,R$ of $\operatorname{NB}\big(Y, \hat{p}^{(r)}, C(\mathcal{S}^{(r)})Q^{(r)}\big)$ when deploying one randomly selected source-trained policy.
   \item \textbf{Fractionally Billed Probability-Averaged Ensemble (\texttt{Frac.\ Ens.}):} Thresholds $\bar{p}_i = R^{-1}\sum_r \hat{p}_{\text{route},i}^{(r)}$ and bills $R^{-1}\sum_r C(\mathcal{S}^{(r)})Q_i^{(r)}$, reported solely as a continuous benchmark without Rao--Blackwellization claims.
 \end{enumerate}
-Post-hoc domain reference Minimum Clinically Important Differences (\texttt{MCID})---defined during the \texttt{v2.2} revision (\texttt{2026-11-25}) after initial results were observed---are $1.0/1{,}000$ for ICU sepsis, $0.25/1{,}000$ for \texttt{ESI 4--5}, and $0.40/1{,}000$ for ED all-comers. Paired patient-level multinomial bootstraps ($B=10{,}000$ for cohort contrasts; $B=5{,}000$ for subgroups) provide $95\%$ percentile CIs and two-sided Davison--Hinkley empirical sign-tail probabilities $p_{\text{DH}} = 2(\min(k_-,k_+)+1)/(B+1)$ \citep{davison1997bootstrap} conditional on the fitted policies and observed target cohort. Core algorithmic constants ($\kappa_{\text{disc}}=24$, $B_{\text{score}}=8$, $\kappa_{\max,\text{S2}}=\min(20,\kappa_{\text{disc}})=20$, $M_{\min}=240$) were committed in \texttt{8c8c4c8} (\texttt{2026-11-22}); all \texttt{v2.3} panel-ledger, factorial, horizon, and Campus C evaluations are explicitly documented as post-review methodological repairs (Appendix~\ref{app:sensitivity}; code commit \texttt{5362988}, $50/50$ \texttt{pytest} tests passing).
+Post-hoc domain reference Minimum Clinically Important Differences (\texttt{MCID})---defined during the \texttt{v2.2} revision (\texttt{2026-11-25}) after initial results were observed---are $1.0/1{,}000$ for ICU sepsis, $0.25/1{,}000$ for \texttt{ESI 4--5}, and $0.40/1{,}000$ for ED all-comers. Paired patient-level multinomial bootstraps ($B=10{,}000$ for cohort contrasts; $B=5{,}000$ for subgroups) provide $95\%$ percentile CIs and two-sided Davison--Hinkley empirical sign-tail probabilities $p_{\text{DH}} = 2(\min(k_-,k_+)+1)/(B+1)$ \citep{davison1997bootstrap} conditional on the fitted policies and observed target cohort. Core algorithmic constants ($\kappa_{\text{disc}}=24$, $B_{\text{score}}=8$, $\kappa_{\max,\text{S2}}=\min(20,\kappa_{\text{disc}})=20$, $M_{\min}=240$) were committed in \texttt{8c8c4c8} (\texttt{2026-11-22}); all \texttt{v2.3} panel-ledger, factorial, horizon, and Campus C evaluations are explicitly documented as post-review methodological repairs (Appendix~\ref{app:sensitivity}; code commit \texttt{5362988}, with \texttt{0.0}$\times$ sweep guard patched in \texttt{v2.3.2}, $51/51$ \texttt{pytest} tests passing).
 
 \section{Results}
 \label{sec:results}
@@ -372,13 +372,16 @@ Conducted in accordance with the Declaration of Helsinki and $45\text{ CFR }46.1
 
 \section*{Data and Code Availability Statement}
 
-{\raggedright The \texttt{collision-zone-ed} package (MIT License; Release \texttt{v2.3.1}, manuscript-only revision at repo commit \texttt{main} with computational code unchanged since \texttt{v2.3.0} commit \texttt{5362988}; preprint archived on \texttt{Preprints.org}), \texttt{PanelCostSchedule} ledger, factorial and horizon runners (\texttt{scripts/run\_paper2\_v2\_3\_remediation.py}), deterministic $<1\text{s}$ checkpoint-to-table verifier (\texttt{scripts/verify\_paper2\_v3\_tables.py}), modular JSON checkpoints (\texttt{results/v2\_3\_blocks/}), pinned environment (\texttt{requirements-lock.txt}), RNG seed manifest (\texttt{SEED\_MANIFEST.md}), and $50/50$ passing \texttt{pytest} suite are openly available at \url{https://github.com/deesatzed/collision-zone-ed} (documentation: \url{https://deesatzed.github.io/collision-zone-ed/}). Clinical datasets are available via PhysioNet (\url{https://physionet.org/content/challenge-2019/1.0.0/}) and Yale ED (\url{https://github.com/yaleemmlc/admissionprediction}).\par}
+{\raggedright The \texttt{collision-zone-ed} package (MIT License; Release \texttt{v2.3.2}, preserving all \texttt{v2.3.0} commit \texttt{5362988} clinical models while fixing the $0.0\times$ zero-cost sweep short-circuit in \texttt{scripts/run\_paper2\_v2\_3\_remediation.py}; preprint archived on \texttt{Preprints.org}), \texttt{PanelCostSchedule} ledger, factorial and horizon runners (\texttt{scripts/run\_paper2\_v2\_3\_remediation.py}), deterministic $<1\text{s}$ checkpoint-to-table verifier (\texttt{scripts/verify\_paper2\_v3\_tables.py}), modular JSON checkpoints (\texttt{results/v2\_3\_blocks/}), pinned environment (\texttt{requirements-lock.txt}), RNG seed manifest (\texttt{SEED\_MANIFEST.md}), and $51/51$ passing \texttt{pytest} suite are openly available at \url{https://github.com/deesatzed/collision-zone-ed} (documentation: \url{https://deesatzed.github.io/collision-zone-ed/}). Clinical datasets are available via PhysioNet (\url{https://physionet.org/content/challenge-2019/1.0.0/}) and Yale ED (\url{https://github.com/yaleemmlc/admissionprediction}).\par}
 
 \section*{AI-Assisted Workflows Disclosure and Acknowledgments}
 
 In accordance with COPE transparency standards, portions of the computational workflow---bibliographic cross-checking, Python pipeline implementation, numerical formula verification, and manuscript drafting---were conducted using \emph{Google Antigravity} powered by \emph{Gemini Pro} models (no external scientific database connectors were used, and no generative AI generated or altered primary empirical data). All design decisions, mathematical proofs, code executions, citations, and text were independently verified and approved by the human author. Computational research access was provided through the \emph{Google Antigravity for Science} program; we thank the maintainers of \texttt{PhysioNet} \citep{goldberger2000physionet}, \citet{reyna2020early}, \citet{hong2018predicting}, \texttt{LightGBM} \citep{ke2017lightgbm}, \texttt{SciPy} \citep{virtanen2020scipy}, and \texttt{scikit-learn} \citep{pedregosa2011scikit}.
 
 \appendix
+\makeatletter
+\renewcommand{\@seccntformat}[1]{Appendix~\csname the#1\endcsname:\quad}
+\makeatother
 
 \section{Mathematical Derivations, Proofs, and Scope Qualifications}
 \label{app:proofs}
@@ -484,7 +487,7 @@ $12$ & $32$ & $\emptyset$ / \texttt{BloodGas} & $+3.43 / +4.28$ & $-0.84$ ($[-2.
 \label{tab:fairness}
 \scriptsize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccccc}
+\begin{tabular}{lcccccccc}
 \toprule
 \textbf{Subgroup} & \textbf{$N$ ($\pi\%$)} & \textbf{Query $\%$ (CZ/Glob)} & \textbf{Sens.\ $\%$ (CZ/Glob)} & \textbf{FP $/1\text{k}$ (CZ/Glob)} & \textbf{CZ \texttt{CITL}} & \textbf{NB: Base / Glob / CZ} & \textbf{$\Delta$NB vs.\ Base ($95\%$ CI)} & \textbf{$\Delta$NB vs.\ Glob ($95\%$ CI, $p_{\text{DH}}$)} \\
 \midrule
@@ -527,14 +530,19 @@ $4{,}000$ Campus B Visits & $47{,}205$ & $\mathbf{0.7085}$ ($\le 0.75$) & $0.306
 \end{table}
 
 \clearpage
-\section{Version \texttt{v2.3.1} Revision Ledger and TRIPOD+AI Audit}
+\section{Version \texttt{v2.3.2} Revision Ledger and TRIPOD+AI Audit}
 \label{app:ledger_tripod}
 
-{\sloppy\textbf{Summary of Revisions from Draft \texttt{v2.2} to \texttt{v2.3.0}/\texttt{v2.3.1} (Computational Code Commit \texttt{5362988}; \texttt{v2.3.1} Manuscript-Only Revision, Code Unchanged):} (1) Replaced flat-$0.03$ heterogeneous-ensemble billing with explicit procedure-plus-assay \texttt{PanelCostSchedule} accounting under Common-Panel Bagged VOI, separating single-draw \texttt{\_last} specimens from $6\text{h}$ retrieval summaries and reporting Union-Panel, Per-Split, Fractionally Billed Ensemble, and matched-GBDT Channel-Billed AFA reimplementations (noting majority-mask collapse to $0.0\%\text{--}1.6\%$ queries); (2) credited \citet{buja2005loss}, \citet{turney1995cost}, and \citet{bilgic2011value} and unified the architecture via the exact normalized-Beta / Boltzmann-KL identity; (3) corrected printed Eq.~\eqref{eq:two_phase_var} from $w_i^2 r_i^2$ to the implemented $w_i r_i^2$, added the finite-capacity XOR counterexample and disjoint $50/50$ split-pilot confirmation protocol (reporting its $8.0\%$ weak-signal and $5.0\%$ nonlinear-echo stress FWER), and distinguished log-loss curvature from local proportional KL gain; (4) added $6\times 2$ synthetic and $5\times 3$ clinical discovery-by-backbone factorials, matched-capacity ungated residual models, scale-invariant $R_{\text{CZ}}$ diagnostics, quadrature Oracle VOI and covariate-enriched VOI audits, and a $36$-cell regime map; (5) retired the $6\text{h}$ Sepsis-3 mechanistic claim via a $16$-cell landmark-by-horizon matrix, reclassified oracle vs.\ unlabeled EM vs.\ historical prior-shift adaptation, audited $14$-channel availability, evaluated previously untested Yale Campus C ($N=71{,}706$), and replaced single-seed \texttt{CfBH} burn-in with $R=200$ repeated-sampling curves; and (6) in \texttt{v2.3.1}, labeled domain \texttt{MCID}s as post-hoc (\texttt{2026-11-25}), stated the $21$-case two-sided sepsis sensitivity trade-off ($71.4\% \to 65.3\%$) up front, promoted \texttt{CfBH} empty-set bimodality ($\mathbb{P}(\text{FDP}>0.75)=0.725\text{--}0.805$) to Discussion Item~3, tempered $6\text{h}$ sepsis and all-comer claims relative to \texttt{MCID} and the $5/9$ joint grid cells (clarifying $\kappa_{\text{disc}}=24$ in \texttt{8c8c4c8}), and reconciled exact $600{,}154$ encounter counts across Table~\ref{tab:tripod_ai}.\par}
+{\sloppy\textbf{Summary of Revisions from Draft \texttt{v2.2} to \texttt{v2.3.0}--\texttt{v2.3.2} (Core Models Commit \texttt{5362988}; \texttt{v2.3.2} $0.0\times$ Sweep \& Journal Technical-Check Update):} (1) Replaced flat-$0.03$ heterogeneous-ensemble billing with explicit procedure-plus-assay \texttt{PanelCostSchedule} accounting under Common-Panel Bagged VOI, separating single-draw \texttt{\_last} specimens from $6\text{h}$ retrieval summaries and reporting Union-Panel, Per-Split, Fractionally Billed Ensemble, and matched-GBDT Channel-Billed AFA reimplementations (noting majority-mask collapse to $0.0\%\text{--}1.6\%$ queries); (2) credited \citet{buja2005loss}, \citet{turney1995cost}, and \citet{bilgic2011value} and unified the architecture via the exact normalized-Beta / Boltzmann-KL identity; (3) corrected printed Eq.~\eqref{eq:two_phase_var} from $w_i^2 r_i^2$ to the implemented $w_i r_i^2$, added the finite-capacity XOR counterexample and disjoint $50/50$ split-pilot confirmation protocol (reporting its $8.0\%$ weak-signal and $5.0\%$ nonlinear-echo stress FWER), and distinguished log-loss curvature from local proportional KL gain; (4) added $6\times 2$ synthetic and $5\times 3$ clinical discovery-by-backbone factorials, matched-capacity ungated residual models, scale-invariant $R_{\text{CZ}}$ diagnostics, quadrature Oracle VOI and covariate-enriched VOI audits, and a $36$-cell regime map; (5) retired the $6\text{h}$ Sepsis-3 mechanistic claim via a $16$-cell landmark-by-horizon matrix, reclassified oracle vs.\ unlabeled EM vs.\ historical prior-shift adaptation, audited $14$-channel availability, evaluated previously untested Yale Campus C ($N=71{,}706$), and replaced single-seed \texttt{CfBH} burn-in with $R=200$ repeated-sampling curves; (6) in \texttt{v2.3.1}, labeled domain \texttt{MCID}s as post-hoc (\texttt{2026-11-25}), stated the $21$-case two-sided sepsis sensitivity trade-off ($71.4\% \to 65.3\%$) up front, promoted \texttt{CfBH} empty-set bimodality ($\mathbb{P}(\text{FDP}>0.75)=0.725\text{--}0.805$) to Discussion Item~3, tempered $6\text{h}$ sepsis and all-comer claims relative to \texttt{MCID} and the $5/9$ joint grid cells (clarifying $\kappa_{\text{disc}}=24$ in \texttt{8c8c4c8}), and reconciled exact $600{,}154$ encounter counts across Table~\ref{tab:tripod_ai}; and (7) in \texttt{v2.3.2}, fixed the zero-cost ($0.0\times$) empty-panel short-circuit in \texttt{compute\_bagged\_voi\_from\_split\_posteriors} so Figure~\ref{fig:fig3}B reflects exact zero-cost \texttt{Query-All} boundary utilities ($+7.19, +6.20, +6.74/1{,}000$; $0.5\times\text{--}5.0\times$ unchanged), added explicit \texttt{Appendix A--C} section prefixes, placed the required \texttt{Clinical trial number: not applicable.} declaration immediately before References, and corrected two TRIPOD+AI cross-references and Table~\ref{tab:fairness}'s column specification.\par}
 
 \input{tripod_ai_checklist}
 
 \clearpage
+
+\section*{Clinical Trial Registration}
+
+Clinical trial number: not applicable.
+
 \bibliographystyle{plainnat}
 \bibliography{references}
 

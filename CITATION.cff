@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use collision-zone-ed in your research, please cite it using the metadata below."
 type: software
 title: "Collision-Zone Feature Acquisition: Threshold-Aware Discovery and Residual Learning for Clinical Prediction"
-version: "2.3.1"
-date-released: "2026-11-27"
+version: "2.3.2"
+date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/deesatzed/collision-zone-ed"
 url: "https://deesatzed.github.io/collision-zone-ed/"
